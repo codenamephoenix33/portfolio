@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valerie Dev — Senior Project Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0e13;
+  --bg2:#0d1319;
+  --card:#121820;
+  --card-hover:#161f28;
+  --line:#212b35;
+  --text:#eef1f4;
+  --muted:#8b9aa5;
+  --accent:#4da6ff;     /* blue */
+  --accent2:#2fd6c4;    /* blue-teal bridge */
+  --accent3:#33d6a6;    /* green */
+  --grad:linear-gradient(100deg,#4da6ff 0%,#2fd6c4 50%,#33d6a6 100%);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Sora',sans-serif;line-height:1.2}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+
+/* scroll progress */
+#progress{position:fixed;top:0;left:0;height:2px;width:0%;background:var(--grad);z-index:100;transition:width .1s linear}
+
+/* subtle glow behind hero, layered over the photo */
+.aurora{position:absolute;top:-200px;right:-160px;width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(51,214,166,.14),rgba(77,166,255,.08) 55%,transparent 75%);
+  filter:blur(80px);pointer-events:none;z-index:0;animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(-40px,30px) scale(1.08)}}
+
+/* reveal on scroll */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* NAV — minimal */
+nav{position:sticky;top:0;z-index:50;background:rgba(10,14,19,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:'Sora',sans-serif;font-weight:800;font-size:1.05rem;letter-spacing:-.01em}
+.logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav-links{display:flex;gap:30px;font-size:.85rem}
+.nav-links a{color:var(--muted);transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+
+/* HERO */
+.hero{padding:110px 0 76px;position:relative;
+  background-image:linear-gradient(180deg, rgba(10,14,19,.72) 0%, rgba(10,14,19,.90) 60%, var(--bg) 100%), url('https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=1600&q=60&auto=format&fit=crop');
+  background-size:cover;background-position:center;}
+.kicker{display:inline-block;font-size:.78rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent3);margin-bottom:20px;position:relative;z-index:1}
+.hero h1{font-size:clamp(2.3rem,5.6vw,4.1rem);font-weight:800;max-width:860px;min-height:2.4em;letter-spacing:-.01em;position:relative;z-index:1}
+.hero h1 .type{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cursor-bar{display:inline-block;width:3px;height:.9em;background:var(--accent);margin-left:4px;vertical-align:-.1em;animation:blink 1s steps(1) infinite;border-radius:2px}
+@keyframes blink{50%{opacity:0}}
+.hero p.lead{margin-top:22px;font-size:1.12rem;color:var(--muted);max-width:620px;position:relative;z-index:1}
+.hero-cta{margin-top:32px;display:flex;gap:28px;align-items:center;position:relative;z-index:1}
+.btn{display:inline-block;padding:13px 26px;border-radius:2px;font-weight:600;font-size:.92rem;transition:.2s;cursor:pointer;border:0;font-family:'Inter',sans-serif}
+.btn-primary{background:var(--grad);color:#0a0e13}
+.btn-primary:hover{opacity:.88}
+.link-underline{color:var(--text);font-weight:600;font-size:.92rem;border-bottom:1px solid var(--line);padding-bottom:2px;transition:.2s}
+.link-underline:hover{border-color:var(--accent3)}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;margin-top:64px;background:var(--line);border:1px solid var(--line);position:relative;z-index:1}
+.stat{background:var(--bg);padding:26px 24px}
+.stat b{display:block;font-family:'Sora',sans-serif;font-size:2rem;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:.83rem;color:var(--muted)}
+
+/* SECTIONS */
+section{padding:88px 0}
+.sec-head{margin-bottom:48px}
+.sec-head .kicker{margin-bottom:10px}
+.sec-head h2{font-size:clamp(1.7rem,3.4vw,2.3rem);font-weight:800;letter-spacing:-.01em}
+.sec-head p{color:var(--muted);margin-top:10px;max-width:640px}
+
+/* IMPACT DASHBOARD */
+.impact-legend{display:flex;gap:24px;margin-bottom:28px;font-size:.82rem;color:var(--muted)}
+.impact-legend span{display:inline-flex;align-items:center;gap:8px}
+.swatch{display:inline-block;width:20px;height:8px;border-radius:2px}
+.swatch.before{background:#5b6b7c}
+.swatch.after{background:var(--grad)}
+.impact-board{border-top:1px solid var(--line)}
+.impact-row{padding:30px 0;border-bottom:1px solid var(--line)}
+.impact-top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.impact-top h3{font-size:.98rem;font-weight:600}
+.impact-top .delta{font-family:'Sora',sans-serif;font-weight:800;font-size:1.2rem;color:var(--accent3)}
+.bar-pair{display:flex;flex-direction:column;gap:10px}
+.bar-line{display:flex;align-items:center;gap:12px}
+.bar-label{width:56px;flex-shrink:0;font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.bar-track{flex:1;height:11px;background:#0e131a;border:1px solid #1c2530;border-radius:3px;overflow:hidden}
+.bar-fill{height:100%;border-radius:2px;width:0;transition:width 1.4s cubic-bezier(.25,.8,.3,1)}
+.bar-fill.before{background:#5b6b7c}
+.bar-fill.after{background:var(--grad)}
+.bar-val{font-size:.78rem;color:var(--muted);width:180px;flex-shrink:0}
+.impact-note{font-size:.8rem;color:var(--muted);margin-top:12px}
+
+/* WINS */
+.wins{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.win{background:var(--bg);padding:30px;transition:background .2s}
+.win:hover{background:var(--card)}
+.win .metric{font-family:'Sora',sans-serif;font-size:1.6rem;font-weight:800;color:var(--accent3)}
+.win h3{font-size:1.03rem;margin:10px 0 8px;font-weight:700}
+.win p{font-size:.9rem;color:var(--muted)}
+.win .where{display:inline-block;margin-top:14px;font-size:.72rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+
+/* PROJECTS — clean list with thumbnails */
+.project-list{border-top:1px solid var(--line)}
+.project-row{border-bottom:1px solid var(--line)}
+.pr-head{display:flex;align-items:center;gap:22px;padding:26px 0;cursor:pointer}
+.pr-thumb{width:88px;height:88px;border-radius:2px;object-fit:cover;flex-shrink:0;filter:grayscale(25%) brightness(.82) saturate(1.1);transition:filter .25s}
+.project-row:hover .pr-thumb{filter:grayscale(0%) brightness(.95) saturate(1.15)}
+.pr-text{flex:1;min-width:0}
+.pr-text h3{font-size:1.22rem;font-weight:700;letter-spacing:-.005em}
+.pr-meta{font-size:.78rem;color:var(--muted);letter-spacing:.02em;margin-top:8px}
+.pr-meta b{color:var(--accent3);font-weight:600}
+.pr-toggle{font-size:1.3rem;color:var(--accent);flex-shrink:0;transition:transform .3s;line-height:1}
+.project-row.open .pr-toggle{transform:rotate(45deg)}
+.pr-body{max-height:0;overflow:hidden;transition:max-height .5s ease}
+.project-row.open .pr-body{max-height:760px}
+.pr-body-inner{padding:0 0 30px 110px}
+.pr-body .context{color:var(--muted);font-size:.94rem;margin-bottom:16px;max-width:680px}
+.pr-body .did{list-style:none;margin-bottom:16px}
+.pr-body .did li{padding-left:22px;position:relative;margin-bottom:9px;font-size:.92rem;color:#c4ccd6}
+.pr-body .did li::before{content:"—";position:absolute;left:0;color:var(--accent)}
+.pr-results{font-size:.87rem;color:var(--muted)}
+.pr-results b{color:var(--accent3);font-weight:700}
+
+/* SKILLS */
+.skill-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.sg{background:var(--bg);padding:28px}
+.sg h3{font-size:.95rem;margin-bottom:14px;color:var(--accent3);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:.79rem;padding:6px 13px;border-radius:2px;border:1px solid var(--line);color:#c4ccd6;transition:.2s}
+.chip:hover{border-color:var(--accent);color:var(--text)}
+.certs{margin-top:1px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));background:var(--line);border:1px solid var(--line);gap:1px}
+.cert{display:flex;align-items:center;gap:12px;background:var(--bg);padding:20px 24px}
+.cert .badge{width:36px;height:36px;border-radius:2px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-weight:800;color:#0a0e13;font-size:.74rem;flex-shrink:0}
+.cert b{display:block;font-size:.9rem}
+.cert span{font-size:.77rem;color:var(--muted)}
+
+/* FOOTER */
+footer{border-top:1px solid var(--line);padding:70px 0;text-align:center}
+footer h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;margin-bottom:14px}
+footer p{color:var(--muted);margin-bottom:28px}
+.foot-links{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;align-items:center}
+.copyright{margin-top:48px;font-size:.76rem;color:#57626c}
+
+@media(max-width:760px){
+  .hero{padding:70px 0 52px}
+  section{padding:60px 0}
+  .bar-val{width:auto}
+  .pr-head{align-items:flex-start}
+  .pr-thumb{width:56px;height:56px}
+  .pr-body-inner{padding-left:0}
+  .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<nav>
+  <div class="wrap nav-inner">
+    <a href="#top" class="logo">Valerie <span>Dev</span></a>
+    <div class="nav-links">
+      <a href="#impact">Impact</a>
+      <a href="#projects">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="portfolio">
+
+<header class="hero" id="top">
+  <div class="aurora"></div>
+  <div class="wrap">
+    <span class="kicker">Senior Project Manager · PMP · Scrum Master · Singapore</span>
+    <h1>I deliver <span class="type" id="typewriter"></span><span class="cursor-bar"></span></h1>
+    <p class="lead">11+ years leading complex, enterprise initiatives across fintech, banking and tech — from a blockchain payment platform's first-ever production go-live to production stability across four markets at Bank of America.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#projects">See the work ↓</a>
+      <a class="link-underline" href="https://www.linkedin.com/in/valeriecadev/" target="_blank">LinkedIn ↗</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b><span class="count" data-target="11">0</span>+</b><span>years in enterprise delivery across fintech &amp; banking</span></div>
+      <div class="stat"><b><span class="count" data-target="40">0</span>+</b><span>people led in the largest cross-functional teams</span></div>
+      <div class="stat"><b><span class="count" data-target="4">0</span></b><span>verticals with senior leaders engaged to deliver go-live strategy</span></div>
+      <div class="stat"><b><span class="count" data-target="4">0</span></b><span>process improvements delivered, driving million-dollar savings and on-time delivery</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="impact">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Impact dashboard</span>
+      <h2>Before &amp; after, measured</h2>
+      <p>Delivery numbers from real programmes — watch what changed.</p>
+    </div>
+    <div class="impact-legend reveal"><span><span class="swatch before"></span>Before</span><span><span class="swatch after"></span>After</span></div>
+    <div class="impact-board reveal" id="impactBoard">
+
+      <div class="impact-row">
+        <div class="impact-top"><h3>Testing cycle — Partior</h3><div class="delta">−95%</div></div>
+        <div class="bar-pair">
+          <div class="bar-line"><span class="bar-label">Before</span><div class="bar-track"><div class="bar-fill before" data-w="100"></div></div><span class="bar-val">3 weeks, fully manual</span></div>
+          <div class="bar-line"><span class="bar-label">After</span><div class="bar-track"><div class="bar-fill after" data-w="5"></div></div><span class="bar-val">8-hr overnight builds</span></div>
+        </div>
+        <p class="impact-note">Two-phase automation: 3 weeks → 5–6 days → overnight.</p>
+      </div>
+
+      <div class="impact-row">
+        <div class="impact-top"><h3>Deployment time — Partior</h3><div class="delta">−70%</div></div>
+        <div class="bar-pair">
+          <div class="bar-line"><span class="bar-label">Before</span><div class="bar-track"><div class="bar-fill before" data-w="100"></div></div><span class="bar-val">Manual, multi-team handoffs</span></div>
+          <div class="bar-line"><span class="bar-label">After</span><div class="bar-track"><div class="bar-fill after" data-w="30"></div></div><span class="bar-val">One-click, Azure + AWS</span></div>
+        </div>
+      </div>
+
+      <div class="impact-row">
+        <div class="impact-top"><h3>Feature development speed — Partior</h3><div class="delta">5x</div></div>
+        <div class="bar-pair">
+          <div class="bar-line"><span class="bar-label">Before</span><div class="bar-track"><div class="bar-fill before" data-w="20"></div></div><span class="bar-val">Baseline</span></div>
+          <div class="bar-line"><span class="bar-label">After</span><div class="bar-track"><div class="bar-fill after" data-w="100"></div></div><span class="bar-val">5x within 1 year</span></div>
+        </div>
+      </div>
+
+      <div class="impact-row">
+        <div class="impact-top"><h3>Regression testing — Bank of America</h3><div class="delta">−30%</div></div>
+        <div class="bar-pair">
+          <div class="bar-line"><span class="bar-label">Before</span><div class="bar-track"><div class="bar-fill before" data-w="100"></div></div><span class="bar-val">Pre-governance baseline</span></div>
+          <div class="bar-line"><span class="bar-label">After</span><div class="bar-track"><div class="bar-fill after" data-w="70"></div></div><span class="bar-val">With BAU testing protocols</span></div>
+        </div>
+      </div>
+
+      <div class="impact-row">
+        <div class="impact-top"><h3>Release timeline — Partior</h3><div class="delta">−30%</div></div>
+        <div class="bar-pair">
+          <div class="bar-line"><span class="bar-label">Before</span><div class="bar-track"><div class="bar-fill before" data-w="100"></div></div><span class="bar-val">Baseline</span></div>
+          <div class="bar-line"><span class="bar-label">After</span><div class="bar-track"><div class="bar-fill after" data-w="70"></div></div><span class="bar-val">With release automation</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="wins" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Signature wins</span>
+      <h2>Results that moved the needle</h2>
+      <p>Two modes of working: building from scratch, and running production operations.</p>
+    </div>
+    <div class="wins reveal">
+      <div class="win">
+        <div class="metric">First-ever go-live</div>
+        <h3>Blockchain platform to production</h3>
+        <p>Sole delivery manager taking Partior's cross-border payments platform live for the first time — 9–10 teams, partner banks, hybrid cloud, on time.</p>
+        <span class="where">Partior · Nov 2023</span>
+      </div>
+      <div class="win">
+        <div class="metric">$2M saved</div>
+        <h3>Delayed programme rescued</h3>
+        <p>Took over a delayed project and pulled it back to the original contractual timeline — avoiding $2M in penalties.</p>
+        <span class="where">Corporate Learning Consortium</span>
+      </div>
+      <div class="win">
+        <div class="metric">0 critical failures</div>
+        <h3>Four markets, kept stable</h3>
+        <p>Senior stakeholder interface for release prioritisation, risk and escalations across engineering, business and QA — zero critical production failures.</p>
+        <span class="where">Bank of America</span>
+      </div>
+      <div class="win">
+        <div class="metric">$100K+</div>
+        <h3>Tooling that paid for itself</h3>
+        <p>Ran vendor evaluation and delivery of a testing tool across 4 teams — six-figure savings and stronger governance compliance.</p>
+        <span class="where">Partior</span>
+      </div>
+      <div class="win">
+        <div class="metric">20% + 15%</div>
+        <h3>Efficiency &amp; cost, repeatedly</h3>
+        <p>20% process efficiency from release frameworks at BofA; 15% cost reduction on digital banking initiatives at AmBank.</p>
+        <span class="where">BofA · AmBank</span>
+      </div>
+      <div class="win">
+        <div class="metric">$1M/year saved</div>
+        <h3>On-prem to cloud, without the price tag</h3>
+        <p>Projected cost of moving testing and go-live tooling from legacy on-prem to AWS was estimated near $1M a year before I joined. I strategized a path that reused existing DevOps pipelines and Kubernetes clusters instead of building new infrastructure — piloted and running in production before I left.</p>
+        <span class="where">GBG</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Selected work</span>
+      <h2>Featured projects — click to expand</h2>
+    </div>
+
+    <div class="project-list reveal">
+
+      <div class="project-row open">
+        <div class="pr-head" onclick="toggleProject(this)">
+          <img class="pr-thumb" src="https://images.unsplash.com/photo-1667984390538-3dea7a3fe33d?w=300&q=60&auto=format&fit=crop" alt="">
+          <div class="pr-text">
+            <h3>Taking a blockchain payments platform to its first production go-live</h3>
+            <div class="pr-meta"><b>Partior</b> · 2023 · End-to-end delivery, hybrid cloud (Azure + AWS)</div>
+          </div>
+          <span class="pr-toggle">+</span>
+        </div>
+        <div class="pr-body"><div class="pr-body-inner">
+          <p class="context">A cross-border payments startup backed by DBS, J.P. Morgan and Temasek needed to move from development to production for the first time. No precedent, no runbook. 9–10 teams, multiple partner banks, containerised microservices on Kubernetes across Azure (AKS) and AWS (EKS). I was the sole delivery manager, owning planning, SIT, UAT, security testing, pen-test remediation, environment readiness, deployment pipelines and production cutover.</p>
+          <ul class="did">
+            <li>Built the entire delivery governance framework from scratch — release cadence, quality gates, environment management</li>
+            <li>Drove two-phase test automation: 3 weeks → 5–6 days → 8-hour overnight builds</li>
+            <li>Partnered with the DevOps manager on a one-click deployment pipeline across both clouds</li>
+            <li>Coordinated penetration testing and managed remediation of all findings before go-live</li>
+            <li>Absorbed a last-minute critical scope addition via parallel workstreams — without moving the date</li>
+          </ul>
+          <p class="pr-results"><b>Launched on time — Nov 2023</b> · <b>95% faster testing</b> · <b>70% faster deployments</b> · <b>Zero critical issues in 3 months</b></p>
+        </div></div>
+      </div>
+
+      <div class="project-row">
+        <div class="pr-head" onclick="toggleProject(this)">
+          <img class="pr-thumb" src="https://images.unsplash.com/photo-1783519158289-5367be92db37?w=300&q=60&auto=format&fit=crop" alt="">
+          <div class="pr-text">
+            <h3>Production stability governance across four markets</h3>
+            <div class="pr-meta"><b>Bank of America</b> · 2025—Present · Production stability, multi-market</div>
+          </div>
+          <span class="pr-toggle">+</span>
+        </div>
+        <div class="pr-body"><div class="pr-body-inner">
+          <p class="context">I lead planning and delivery of production stability releases across 4 concurrent markets on critical payments platforms, serving as the senior stakeholder interface for release prioritisation, risk management and escalations, and directing a 15-person end-to-end testing team.</p>
+          <ul class="did">
+            <li>Established programme and release frameworks — 20% increase in process efficiency</li>
+            <li>Built and led the BAU testing team with regression testing protocols</li>
+            <li>Created a risk/issue escalation framework separating genuine production risk from noise</li>
+            <li>Decision-focused RAG reporting to senior stakeholders — options, not just problems</li>
+          </ul>
+          <p class="pr-results"><b>Zero critical production failures</b> · <b>30% faster regression testing</b> · <b>Promoted to Senior PM — Jan 2026</b></p>
+        </div></div>
+      </div>
+
+      <div class="project-row">
+        <div class="pr-head" onclick="toggleProject(this)">
+          <img class="pr-thumb" src="https://images.unsplash.com/photo-1744868562210-fffb7fa882d9?w=300&q=60&auto=format&fit=crop" alt="">
+          <div class="pr-text">
+            <h3>Testing tool procurement that paid for itself</h3>
+            <div class="pr-meta"><b>Partior</b> · 2023 · Vendor management, tooling</div>
+          </div>
+          <span class="pr-toggle">+</span>
+        </div>
+        <div class="pr-body"><div class="pr-body-inner">
+          <p class="context">Manual testing was the bottleneck. I ran the evaluation and delivery of a testing tool to replace the manual process, facilitating planning across 4 teams: vendor demos, technical evaluation criteria and contract discussions through to delivery.</p>
+          <ul class="did">
+            <li>Coordinated technical assessment with engineering teams and structured the vendor evaluation</li>
+            <li>Managed the vendor through to delivery, holding timelines and quality expectations</li>
+          </ul>
+          <p class="pr-results"><b>$100K+ in cost savings</b> · <b>Strengthened governance compliance</b></p>
+        </div></div>
+      </div>
+
+      <div class="project-row">
+        <div class="pr-head" onclick="toggleProject(this)">
+          <img class="pr-thumb" src="https://images.unsplash.com/photo-1667984390527-850f63192709?w=300&q=60&auto=format&fit=crop" alt="">
+          <div class="pr-text">
+            <h3>Rescuing a delayed programme — and saving $2M in penalties</h3>
+            <div class="pr-meta"><b>Corporate Learning Consortium</b> · Turnaround, agile transformation</div>
+          </div>
+          <span class="pr-toggle">+</span>
+        </div>
+        <div class="pr-body"><div class="pr-body-inner">
+          <p class="context">I took over a delayed project with contractual penalty exposure and pulled it back to the original timeline, then introduced agile to the e-learning development team for banking projects.</p>
+          <ul class="did">
+            <li>Re-planned delivery against contractual milestones and recovered the original timeline</li>
+            <li>Coached the team in agile methodology, accelerating banking project delivery</li>
+            <li>Introduced documentation practices that cut development time and improved client communication by 40%</li>
+          </ul>
+          <p class="pr-results"><b>$2M in penalties avoided</b> · <b>40% cost savings from agile adoption</b></p>
+        </div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="skills" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Toolkit</span>
+      <h2>Skills &amp; certifications</h2>
+    </div>
+    <div class="skill-groups reveal">
+      <div class="sg">
+        <h3>Delivery &amp; Governance</h3>
+        <div class="chips">
+          <span class="chip">End-to-end technical delivery</span>
+          <span class="chip">Release management</span>
+          <span class="chip">Programme governance</span>
+          <span class="chip">Risk &amp; issue management</span>
+          <span class="chip">Incident management</span>
+          <span class="chip">Production cutover</span>
+          <span class="chip">Change management</span>
+        </div>
+      </div>
+      <div class="sg">
+        <h3>Technical Environment</h3>
+        <div class="chips">
+          <span class="chip">Hybrid cloud (Azure + AWS)</span>
+          <span class="chip">Kubernetes (AKS/EKS)</span>
+          <span class="chip">CI/CD pipelines</span>
+          <span class="chip">Microservices delivery</span>
+          <span class="chip">SIT / UAT / pen testing</span>
+          <span class="chip">Infrastructure &amp; platform delivery</span>
+          <span class="chip">JIRA · Confluence · MS Project</span>
+        </div>
+      </div>
+      <div class="sg">
+        <h3>Leadership &amp; Stakeholders</h3>
+        <div class="chips">
+          <span class="chip">Executive stakeholder management</span>
+          <span class="chip">Cross-functional teams (up to 40)</span>
+          <span class="chip">Distributed team management</span>
+          <span class="chip">Vendor management</span>
+          <span class="chip">Agile coaching</span>
+          <span class="chip">Conflict resolution</span>
+          <span class="chip">Team turnarounds</span>
+        </div>
+      </div>
+    </div>
+    <div class="certs reveal">
+      <div class="cert"><div class="badge">PMP</div><div><b>Project Management Professional</b><span>PMI · 2026–2029</span></div></div>
+      <div class="cert"><div class="badge">PSM</div><div><b>Professional Scrum Master I</b><span>scrum.org · 2018</span></div></div>
+      <div class="cert"><div class="badge">BSc</div><div><b>Bachelor of Science, Summa cum Laude</b><span>Upper Iowa University</span></div></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Let's talk delivery.</h2>
+    <p>Open to senior delivery, technical PM and programme roles in Singapore.</p>
+    <div class="foot-links">
+      <a class="btn btn-primary" href="mailto:vcad633@gmail.com">vcad633@gmail.com</a>
+      <a class="link-underline" href="https://www.linkedin.com/in/valeriecadev/" target="_blank">LinkedIn ↗</a>
+    </div>
+    <div class="copyright">© 2026 Valerie Dev · Senior Project Manager · PMP · PSM I · Singapore</div>
+  </div>
+</footer>
+
+<script>
+/* ---------- scroll progress ---------- */
+window.addEventListener('scroll',function(){
+  var h=document.documentElement;
+  var pct=(h.scrollTop)/(h.scrollHeight-h.clientHeight)*100;
+  document.getElementById('progress').style.width=pct+'%';
+});
+
+/* ---------- typewriter ---------- */
+var words=["production go-lives.","zero-failure releases.","cloud platforms.","team turnarounds.","results."];
+var tw=document.getElementById('typewriter'),wi=0,ci=0,deleting=false;
+function typeLoop(){
+  var w=words[wi];
+  tw.textContent=w.slice(0,ci);
+  if(!deleting){
+    ci++;
+    if(ci>w.length){deleting=true;setTimeout(typeLoop,1600);return}
+    setTimeout(typeLoop,55);
+  }else{
+    ci--;
+    if(ci===0){deleting=false;wi=(wi+1)%words.length}
+    setTimeout(typeLoop,28);
+  }
+}
+typeLoop();
+
+/* ---------- count-up stats ---------- */
+function animateCounts(){
+  document.querySelectorAll('.count').forEach(function(el){
+    var target=+el.dataset.target,dur=1400,start=null;
+    function step(ts){
+      if(!start)start=ts;
+      var p=Math.min((ts-start)/dur,1);
+      el.textContent=Math.round(target*(1-Math.pow(1-p,3)));
+      if(p<1)requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
+}
+animateCounts();
+
+/* ---------- reveal on scroll ---------- */
+var io=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}
+  });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+
+/* ---------- impact bars animate on scroll ---------- */
+var barsIO=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.bar-fill').forEach(function(b,idx){
+        setTimeout(function(){b.style.width=b.dataset.w+'%'},idx*120);
+      });
+      barsIO.unobserve(e.target);
+    }
+  });
+},{threshold:.25});
+barsIO.observe(document.getElementById('impactBoard'));
+
+/* ---------- projects expand ---------- */
+function toggleProject(head){head.parentElement.classList.toggle('open')}
+</script>
+
+</body>
+</html>
