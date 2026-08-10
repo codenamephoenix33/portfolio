@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case Study: Partior — Valerie Dev</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png">
+<link rel="apple-touch-icon" href="favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0e13;
+  --bg2:#0d1319;
+  --card:#121820;
+  --card-hover:#161f28;
+  --line:#212b35;
+  --text:#eef1f4;
+  --muted:#8b9aa5;
+  --accent:#4da6ff;
+  --accent2:#2fd6c4;
+  --accent3:#33d6a6;
+  --grad:linear-gradient(100deg,#4da6ff 0%,#2fd6c4 50%,#33d6a6 100%);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden;max-width:100%}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;max-width:100%}
+h1,h2,h3,h4{font-family:'Sora',sans-serif;line-height:1.2}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px}
+
+#progress{position:fixed;top:0;left:0;height:2px;width:0%;background:var(--grad);z-index:100;transition:width .1s linear}
+
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+nav{position:sticky;top:0;z-index:50;background:rgba(10,14,19,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-inner{max-width:1100px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:'Sora',sans-serif;font-weight:800;font-size:1.05rem;letter-spacing:-.01em}
+.logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav-links{display:flex;gap:30px;font-size:.85rem}
+.nav-links a{color:var(--muted);transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--text)}
+
+.hero{padding:90px 0 56px;position:relative}
+.hero-art{display:block;width:100%;max-width:1000px;margin:0 auto 40px;border-radius:10px;box-shadow:0 30px 80px -20px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06);aspect-ratio:2/1;object-fit:cover}
+.kicker{display:inline-block;font-size:.78rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent3);margin-bottom:20px}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;letter-spacing:-.01em;max-width:800px}
+.hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{margin-top:20px;font-size:1.08rem;color:var(--muted);max-width:660px}
+.back-link{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted);margin-bottom:28px;transition:.2s}
+.back-link:hover{color:var(--text)}
+
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;margin-top:44px;background:var(--line);border:1px solid var(--line)}
+.fact{background:var(--bg);padding:20px 22px}
+.fact .label{font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent3);margin-bottom:6px}
+.fact .val{font-size:.92rem;font-weight:600}
+
+section{padding:72px 0}
+.sec-head{margin-bottom:40px}
+.sec-head .kicker{margin-bottom:10px}
+.sec-head h2{font-size:clamp(1.5rem,3vw,2rem);font-weight:800;letter-spacing:-.01em}
+.sec-head p{color:var(--muted);margin-top:10px;max-width:640px}
+
+.pull{font-family:'Sora',sans-serif;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:700;line-height:1.4;padding:36px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:64px 0}
+.pull span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* CHALLENGE CARDS */
+.challenges{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.challenge{background:var(--bg);padding:28px}
+.challenge .layer{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.challenge h3{font-size:1.05rem;margin-bottom:10px;font-weight:700}
+.challenge p{font-size:.9rem;color:var(--muted)}
+
+/* METHOD STRIP */
+.method{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;margin-top:36px}
+.method-step{position:relative;padding-left:44px}
+.method-step .num{position:absolute;left:0;top:0;font-family:'Sora',sans-serif;font-weight:800;font-size:1.3rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.method-step h4{font-size:.95rem;margin-bottom:6px;font-weight:700}
+.method-step p{font-size:.85rem;color:var(--muted)}
+.method-note{margin-top:32px;color:#c4ccd6;font-size:.95rem;max-width:720px}
+
+/* ACTS */
+.act{border-top:1px solid var(--line);padding:48px 0;display:grid;grid-template-columns:100px 1fr;gap:32px}
+.act:last-child{border-bottom:1px solid var(--line)}
+.act-num{font-family:'Sora',sans-serif;font-weight:800;font-size:2.4rem;color:transparent;-webkit-text-stroke:1px var(--accent2);opacity:.55}
+.act-body h3{font-size:1.25rem;margin-bottom:14px;font-weight:700;letter-spacing:-.005em}
+.act-body p{font-size:.96rem;color:#c4ccd6;margin-bottom:14px}
+.act-body p:last-child{margin-bottom:0}
+.act-tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent3);margin-bottom:10px}
+
+/* OUTCOME */
+.outcome-wrap{background:var(--card);border:1px solid var(--line);border-left:2px solid var(--accent3);padding:36px}
+.outcome-wrap p{color:#c4ccd6;font-size:.98rem;margin-bottom:18px}
+.outcome-wrap p:last-child{margin-bottom:0}
+.result-chip{background:rgba(51,214,166,.09);border:1px solid rgba(51,214,166,.3);color:var(--accent3);font-size:.82rem;font-weight:600;padding:7px 14px;border-radius:99px;display:inline-block;margin:4px 8px 4px 0}
+
+footer{border-top:1px solid var(--line);padding:70px 0;text-align:center}
+footer h2{font-size:clamp(1.5rem,3vw,2rem);font-weight:800;margin-bottom:14px}
+footer p{color:var(--muted);margin-bottom:28px}
+.foot-links{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;align-items:center}
+.btn{display:inline-block;padding:13px 26px;border-radius:2px;font-weight:600;font-size:.92rem;transition:.2s;cursor:pointer;border:0;font-family:'Inter',sans-serif}
+.btn-primary{background:var(--grad);color:#0a0e13}
+.btn-primary:hover{opacity:.88}
+.link-underline{color:var(--text);font-weight:600;font-size:.92rem;border-bottom:1px solid var(--line);padding-bottom:2px;transition:.2s}
+.link-underline:hover{border-color:var(--accent3)}
+.copyright{margin-top:48px;font-size:.76rem;color:#57626c}
+
+@media(max-width:640px){
+  section{padding:52px 0}
+  .act{grid-template-columns:1fr;gap:10px}
+  .act-num{font-size:1.6rem}
+  .nav-links{display:none}
+  .hero{padding:64px 0 44px}
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">Valerie <span>Dev</span></a>
+    <div class="nav-links">
+      <a href="index.html#impact">Impact</a>
+      <a href="index.html#projects">Work</a>
+      <a href="index.html#skills">Skills</a>
+      <a href="case-study-partior.html" class="active">Case Study</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <a href="index.html" class="back-link">← Back to portfolio</a>
+    <img class="hero-art" src="case-study-hero-art.png" alt="Two metal tin cans connected by a taut string on the left, the string fraying into glowing fiber threads that dissolve into a futuristic web of circuit traces, glowing microchips, server racks, and streaming binary code on the right">
+    <span class="kicker">Case Study · Partior · 2022–2023</span>
+    <h1>Tin cans on a string, building a <em>smartphone</em> for the first time</h1>
+    <p class="lead">How a blockchain payments platform went from a POC backed by MAS and Temasek to a live, secure, production system processing real transactions — and what it took to get three broken layers working as one.</p>
+    <div class="facts">
+      <div class="fact"><div class="label">Role</div><div class="val">Sole Delivery Manager</div></div>
+      <div class="fact"><div class="label">Origin</div><div class="val">POC → Production</div></div>
+      <div class="fact"><div class="label">Backers</div><div class="val">MAS · Temasek · DBS · J.P. Morgan</div></div>
+      <div class="fact"><div class="label">Outcome</div><div class="val">First live transaction, Nov 2023</div></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section id="objective">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">The objective</span>
+      <h2>Take a proof of concept and make it real</h2>
+      <p>Turn a POC started by MAS and Temasek into a live production blockchain payment platform — secure, scalable, and robust enough to handle real institutional money moving in real time.</p>
+    </div>
+    <p class="reveal" style="color:#c4ccd6;font-size:.98rem;max-width:700px">That meant marrying three separate pieces that had never really worked as one system:</p>
+    <div class="challenges reveal" style="margin-top:24px">
+      <div class="challenge">
+        <div class="layer">Product Layer</div>
+        <h3>Payment features</h3>
+        <p>The functionality needed to support real-time payments — what the platform could actually do for a client.</p>
+      </div>
+      <div class="challenge">
+        <div class="layer">Protocol Layer</div>
+        <h3>Blockchain &amp; smart contracts</h3>
+        <p>The underlying ledger logic — the rules the platform runs on, and the constraints that came with them.</p>
+      </div>
+      <div class="challenge">
+        <div class="layer">Infrastructure Layer</div>
+        <h3>Servers, pipelines, engine</h3>
+        <p>The plumbing that had to run reliably at scale — from a single VM to something production-grade.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="challenge" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Where I came in</span>
+      <h2>Three layers, all broken in different ways</h2>
+    </div>
+    <div class="challenges reveal">
+      <div class="challenge">
+        <div class="layer">01 · No roadmap</div>
+        <h3>Product and engineering, talking past each other</h3>
+        <p>Engineering wanted to fix technical debt they saw as critical. Product wanted new features like liquidity management and atomic settlement. Six months in: one feature shipped, and neither side could see a path forward.</p>
+      </div>
+      <div class="challenge">
+        <div class="layer">02 · A hard ceiling</div>
+        <h3>Smart contracts with a size limit</h3>
+        <p>Every new feature risked hitting the limit. The risk was real, but the team couldn't clearly articulate it to product — so it never made it onto the roadmap as a priority.</p>
+      </div>
+      <div class="challenge">
+        <div class="layer">03 · Not scalable</div>
+        <h3>A VM standing in for a platform</h3>
+        <p>We started on a single VM on one EC2 instance, while the ambition was a cloud-native, multi-cloud platform that could onboard multiple institutional clients.</p>
+      </div>
+    </div>
+    <p class="pull reveal">"We had <span>tin cans on a string</span> — and we were trying to build a smartphone for the first time ever."</p>
+    <p class="reveal" style="color:#c4ccd6;font-size:.98rem;max-width:700px">On top of the technical work across all three layers, there was a lack of cohesion in the organisation and real communication gaps between teams that had never had to work this closely before.</p>
+  </div>
+</section>
+
+<section id="method">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Method to the madness</span>
+      <h2>Observe, listen, analyze, act</h2>
+      <p>With every track tangled up in the others, I didn't try to fix everything at once.</p>
+    </div>
+    <div class="method reveal">
+      <div class="method-step"><span class="num">01</span><h4>Observe</h4><p>Watch how teams actually work before assuming what's broken.</p></div>
+      <div class="method-step"><span class="num">02</span><h4>Listen</h4><p>Get the real story from the people closest to the problem.</p></div>
+      <div class="method-step"><span class="num">03</span><h4>Analyze</h4><p>Find the smallest real win hiding inside the biggest problem.</p></div>
+      <div class="method-step"><span class="num">04</span><h4>Act</h4><p>Land the win, build trust, then go after the next, bigger problem.</p></div>
+    </div>
+    <p class="method-note reveal">Target easy wins. Build trust. Tackle bigger goals. Rinse and repeat.</p>
+  </div>
+</section>
+
+<section id="story" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">How it played out</span>
+      <h2>Four acts to a production go-live</h2>
+    </div>
+
+    <div class="act reveal">
+      <div class="act-num">01</div>
+      <div class="act-body">
+        <span class="act-tag">Product × Engineering</span>
+        <h3>Making product and engineering see each other again</h3>
+        <p>With so many tracks in play, I started with the most glaring issue: no shared roadmap. Before trying to fix the roadmap itself, I looked for pockets where tech and product were already collaborating well — and made them visible. I got buy-in from the CEO to spotlight these wins at the company townhall.</p>
+        <p>That small bit of recognition built momentum and created more room for people at the working level to actually collaborate.</p>
+      </div>
+    </div>
+
+    <div class="act reveal">
+      <div class="act-num">02</div>
+      <div class="act-body">
+        <span class="act-tag">Protocol risk → business case</span>
+        <h3>Turning a technical risk into a business case</h3>
+        <p>With that trust building, I went after a bigger problem: getting product to understand the real cost of the smart contract size limit. On paper, everything still worked — but we were nowhere near being able to build what we actually wanted, like atomic settlement for FX transactions.</p>
+        <p>I spent hours with the engineering team understanding exactly why the limit mattered and what it put at risk, then built a case for product — painstakingly answering every question, with the data and the strategy ready. The team's biggest piece of technical debt finally became a shared priority.</p>
+      </div>
+    </div>
+
+    <div class="act reveal">
+      <div class="act-num">03</div>
+      <div class="act-body">
+        <span class="act-tag">The roadmap</span>
+        <h3>Getting everyone in a room for the roadmap</h3>
+        <p>With communication rebuilt and the smart contract blocker cleared, I could finally get senior leaders from both sides into a room to actually talk roadmap. Weeks of negotiation and workshops later, we walked out with an agreed roadmap for the next two quarters.</p>
+        <p>Over the following six months, the team delivered 5x the features it had shipped before.</p>
+      </div>
+    </div>
+
+    <div class="act reveal">
+      <div class="act-num">04</div>
+      <div class="act-body">
+        <span class="act-tag">Infrastructure</span>
+        <h3>Rebuilding the infrastructure, one relationship at a time</h3>
+        <p>The last piece was infrastructure — moving from a single VM to a cloud-native, multi-cloud platform, on a nearly impossible runway with small teams on both DevOps and Platform. The real blockers weren't technical — they were access, environment setup, and miscommunication between the two teams.</p>
+        <p>Same method: observe, listen, find the smallest real win. That, plus a few dinners (and a couple of drinks) with both teams, got DevOps a dedicated development environment and Platform a proper testing sandbox — and got the two teams talking to each other properly for the first time. Sprints sped up, and the team re-architected the entire infrastructure from scratch.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="outcome">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">The outcome</span>
+      <h2>Three tracks, one go-live</h2>
+    </div>
+    <div class="outcome-wrap reveal">
+      <p>Product, protocol, and infrastructure — fixed in parallel, on their own timelines, using the same playbook — formed the foundation for Partior's first-ever business go-live. For the first time, live transactions were possible on the platform.</p>
+      <p>From there, I owned the full delivery lifecycle to production: SIT, UAT, security testing, penetration testing remediation, environment readiness, deployment pipelines, and the production cutover itself, coordinating 9–10 teams across hybrid cloud infrastructure on Azure and AWS.</p>
+      <div>
+        <span class="result-chip">Launched on time — Nov 2023</span>
+        <span class="result-chip">2-quarter roadmap secured</span>
+        <span class="result-chip">5x feature velocity</span>
+        <span class="result-chip">95% faster testing</span>
+        <span class="result-chip">70% faster deployments</span>
+        <span class="result-chip">Zero critical issues in first 3 months</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Let's talk delivery.</h2>
+    <p>Open to senior delivery, technical PM and programme roles in Singapore.</p>
+    <div class="foot-links">
+      <a class="btn btn-primary" href="mailto:vcad633@gmail.com">vcad633@gmail.com</a>
+      <a class="link-underline" href="index.html">← Back to portfolio</a>
+    </div>
+    <div class="copyright">© 2026 Valerie Dev · Senior Project Manager · PMP · PSM I · Singapore</div>
+  </div>
+</footer>
+
+<script>
+window.addEventListener('scroll',function(){
+  var h=document.documentElement;
+  var pct=(h.scrollTop)/(h.scrollHeight-h.clientHeight)*100;
+  document.getElementById('progress').style.width=pct+'%';
+});
+var io=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}
+  });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+</script>
+
+</body>
+</html>
